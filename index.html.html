@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<title>VaultX — Secure File Vault</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#080b16;--surface:#11182a;--surface2:#151f34;--line:rgba(174,192,255,.15);--muted:#98a5c2;--text:#f5f7ff;--aqua:#65f0d0;--blue:#8ca7ff;--violet:#b69aff;--gold:#f4d58d;--green:#76e8b2;--red:#ff819b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 12% 4%,rgba(77,107,255,.2),transparent 30%),radial-gradient(ellipse at 90% 15%,rgba(101,240,208,.13),transparent 27%),radial-gradient(ellipse at 50% 100%,rgba(182,154,255,.11),transparent 36%),linear-gradient(135deg,#080b16,#0b1020 55%,#080b16);background-attachment:fixed}
+button,input{font:inherit}.shell{max-width:1200px;margin:auto;padding:28px 30px 55px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 0 25px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:49px;height:49px;border-radius:17px 9px 17px 9px;background:linear-gradient(145deg,#77f2d1,#8b9cff 58%,#b99aff);display:grid;place-items:center;box-shadow:0 10px 35px #6e9dff42;position:relative}.logo:after{content:"";position:absolute;inset:3px;border:1px solid #ffffff80;border-radius:14px 7px 14px 7px}.logo svg{width:24px;position:relative;z-index:1}.brandname{font:700 24px 'Space Grotesk';letter-spacing:-1.1px}.brandname span{color:var(--aqua)}.brand small{display:block;color:#8290b0;font-size:9px;letter-spacing:2.5px;margin-top:3px;font-weight:700}
+.status{display:flex;align-items:center;gap:9px;color:#c7f9e9;font-size:9px;font-weight:700;letter-spacing:1.1px;background:rgba(36,75,72,.32);border:1px solid rgba(101,240,208,.3);padding:11px 15px;border-radius:999px;box-shadow:inset 0 0 20px #65f0d00a}.dot{width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 14px var(--aqua)}
+.hero{padding:58px 0 35px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}.eyebrow{font-size:10px;letter-spacing:3.5px;color:var(--aqua);font-weight:700;text-transform:uppercase}.hero h1{font:700 clamp(35px,5.4vw,58px) 'Space Grotesk';letter-spacing:-2.8px;margin:14px 0 13px;line-height:1.04}.hero h1 em{font-style:normal;background:linear-gradient(100deg,#fff 0%,var(--aqua) 38%,var(--blue) 75%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 10px 40px #8ca7ff20}.hero p{margin:0;color:var(--muted);max-width:590px;line-height:1.85;font-size:13px}
+.hero-badge{border:1px solid rgba(140,167,255,.25);background:linear-gradient(135deg,rgba(31,49,76,.8),rgba(30,26,58,.8));padding:16px 19px;border-radius:18px 6px 18px 6px;display:flex;align-items:center;gap:13px;min-width:205px;box-shadow:0 15px 40px #0004,8px 8px 0 rgba(140,167,255,.07)}.hero-badge strong{display:block;font:700 14px 'Space Grotesk';letter-spacing:.2px}.hero-badge small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.shield{font-size:27px;color:var(--aqua);text-shadow:0 0 20px #65f0d088}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.8fr);gap:20px}.card{background:linear-gradient(145deg,rgba(20,29,49,.9),rgba(13,19,35,.94));border:1px solid var(--line);border-radius:20px 7px 20px 7px;box-shadow:0 22px 65px #0005, inset 0 1px 0 #ffffff08;position:relative;overflow:hidden;backdrop-filter:blur(14px)}.card:before{content:"";position:absolute;left:0;top:0;width:105px;height:2px;background:linear-gradient(90deg,var(--aqua),var(--blue),transparent)}.workspace{padding:28px}.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}.card-head h2{font:700 21px 'Space Grotesk';margin:0;letter-spacing:-.5px}.sub{font-size:11px;color:var(--muted);margin-top:6px}.step{font-size:9px;color:var(--aqua);font-weight:700;letter-spacing:1.5px;border:1px solid #65f0d044;padding:8px 11px;border-radius:5px 12px 5px 12px;background:#65f0d00c}
+.drop{border:1.5px dashed rgba(140,167,255,.48);background:linear-gradient(135deg,rgba(101,240,208,.055),rgba(140,167,255,.08),rgba(182,154,255,.05));border-radius:17px 6px 17px 6px;min-height:195px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;transition:.25s;cursor:pointer}.drop:hover,.drop.drag{border-color:var(--aqua);background:rgba(101,240,208,.1);transform:translateY(-2px);box-shadow:0 15px 35px #65f0d012}.uploadicon{width:58px;height:58px;border-radius:19px 7px 19px 7px;background:linear-gradient(145deg,#203e49,#252d55);display:grid;place-items:center;color:var(--aqua);font-size:28px;margin-bottom:14px;border:1px solid #65f0d044;box-shadow:0 8px 25px #65f0d015}.drop strong{font:600 16px 'Space Grotesk'}.drop p{font-size:11px;color:var(--muted);margin:8px 0 15px}.browse{border:1px solid #65f0d0;background:linear-gradient(110deg,#75f2d4,#a4c4ff);color:#0a1b25;padding:10px 18px;border-radius:6px 13px 6px 13px;font-size:11px;font-weight:700;letter-spacing:.2px;cursor:pointer;box-shadow:0 7px 22px #65f0d02b;transition:.2s}.browse:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.fileinfo{display:none;margin-top:13px;padding:13px 15px;background:#0b1425;border:1px solid var(--line);border-radius:8px 14px 8px 14px;align-items:center;gap:11px}.fileicon{font-size:20px}.filemeta{min-width:0;flex:1}.filemeta strong{font-size:11px;display:block;overflow-wrap:anywhere}.filemeta small{font-size:10px;color:var(--muted)}.remove{border:1px solid #80465b;background:#321d2c;color:#ffafc1;width:31px;height:31px;border-radius:9px;font-size:18px;cursor:pointer}
+.field{margin-top:23px}.field label{display:block;color:var(--aqua);font-size:9px;font-weight:700;letter-spacing:2px;margin-bottom:10px}.password-wrap input{width:100%;background:rgba(7,13,27,.8);border:1px solid #34415f;border-radius:8px 14px 8px 14px;padding:14px 15px;color:white;outline:none;font-size:12px;transition:.2s}.password-wrap input:focus{border-color:var(--aqua);box-shadow:0 0 0 3px #65f0d018,0 0 22px #65f0d00b}.hint{font-size:10px;color:var(--muted);margin-top:9px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:23px}.btn{border:0;border-radius:7px 15px 7px 15px;padding:15px 12px;font:700 12px 'DM Sans';letter-spacing:.25px;cursor:pointer;transition:.22s;position:relative}.btn:hover{transform:translateY(-3px);filter:brightness(1.1)}.btn:active{transform:translateY(0)}.btn:disabled{opacity:.55;cursor:wait;transform:none}.primary{background:linear-gradient(110deg,#70efd0,#b0d5ff);color:#0b1a25;box-shadow:0 7px 0 #397f7b,0 13px 28px #65f0d01c}.secondary{background:linear-gradient(110deg,#27264c,#253653);border:1px solid #8d9cff;color:#e4e8ff;box-shadow:0 7px 0 #14172e,0 13px 28px #8c9eff20}
+.message{display:none;margin-top:17px;padding:13px 15px;border-radius:8px 14px 8px 14px;font-size:11px;line-height:1.6}.message.ok{display:block;background:#102d2a;border:1px solid #3b9277;color:#aef5dc}.message.err{display:block;background:#351b2a;border:1px solid #85415a;color:#ffc3d0}
+.side{display:flex;flex-direction:column;gap:20px}.security{padding:24px}.security-top{display:flex;align-items:center;justify-content:space-between}.security h3{font:700 17px 'Space Grotesk';margin:0}.mini-shield{color:var(--aqua);font-size:25px;text-shadow:0 0 15px #65f0d055}.security p{font-size:11px;color:var(--muted);line-height:1.8;margin:15px 0 18px}.metric{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:13px 0;font-size:10px}.metric span{color:var(--muted)}.metric strong{font-weight:700;color:#dceaff}
+.how{padding:24px}.how h3{font:700 17px 'Space Grotesk';margin:0 0 19px}.howrow{display:flex;gap:13px;margin:15px 0}.num{width:30px;height:30px;flex:none;border-radius:7px 12px 7px 12px;background:linear-gradient(145deg,#244a50,#2d315c);border:1px solid #65f0d05c;color:var(--aqua);display:grid;place-items:center;font-size:10px;font-weight:700}.howrow strong{display:block;font-size:11px}.howrow small{display:block;color:var(--muted);font-size:10px;line-height:1.7;margin-top:4px}
+.footer{margin-top:25px;padding:19px 2px;display:flex;justify-content:space-between;gap:10px;color:#7886a5;font-size:10px;border-top:1px solid var(--line)}.footer b{color:var(--aqua);font-weight:700}
+@media(max-width:760px){.shell{padding:18px 15px 35px}.hero{padding:36px 0 25px;align-items:flex-start;flex-direction:column}.hero-badge{min-width:0}.grid{grid-template-columns:1fr}.workspace{padding:19px}.drop{min-height:175px}.topbar{padding-bottom:20px}.footer{flex-direction:column}.status{font-size:8px;letter-spacing:.4px;padding:9px 11px}.brand small{letter-spacing:1.5px}.actions{gap:9px}.btn{padding:14px 8px;font-size:11px}.hero h1{letter-spacing:-1.8px}.card-head{align-items:flex-start;gap:10px}.step{white-space:nowrap}}
+
+
+/* Multi-section VaultX workspace */
+.app-layout{min-height:100vh}.sidebar{position:fixed;z-index:20;left:0;top:0;bottom:0;width:245px;padding:25px 17px 18px;background:linear-gradient(180deg,rgba(13,20,38,.98),rgba(9,14,28,.98));border-right:1px solid var(--line);display:flex;flex-direction:column;box-shadow:12px 0 45px #0002}
+.side-brand{display:flex;align-items:center;gap:11px;padding:2px 8px 30px}.side-brand .logo{width:40px;height:40px;border-radius:14px 7px 14px 7px}.side-brand b{font:700 21px 'Space Grotesk';letter-spacing:-.7px}.side-brand b span{color:var(--aqua)}.side-brand small{display:block;color:#8290b0;font-size:8px;letter-spacing:1.7px;margin-top:3px}
+.nav-label{font-size:9px;color:#687795;font-weight:700;letter-spacing:2px;padding:0 12px 10px}.nav-label-space{margin-top:25px}.nav-link{width:100%;border:1px solid transparent;background:transparent;color:#9aa8c4;text-align:left;padding:12px 13px;border-radius:8px 14px 8px 14px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:12px;margin:3px 0;transition:.2s}.nav-link span{width:19px;text-align:center;font-size:17px;color:#8fa1c6}.nav-link:hover{background:#ffffff08;color:#fff}.nav-link.active{color:#e8fff9;background:linear-gradient(100deg,#65f0d019,#8ca7ff12);border-color:#65f0d02c;box-shadow:inset 3px 0 var(--aqua)}.nav-link.active span{color:var(--aqua)}
+.sidebar-tip{margin-top:auto;padding:16px 14px;background:linear-gradient(140deg,#172b38,#1e2140);border:1px solid #65f0d025;border-radius:8px 17px 8px 17px}.tip-icon{color:var(--aqua);font-size:20px;margin-bottom:8px}.sidebar-tip b{font:600 12px 'Space Grotesk'}.sidebar-tip p{font-size:10px;color:var(--muted);line-height:1.65;margin:7px 0 0}.side-foot{font-size:8px;letter-spacing:1.2px;color:#596783;padding:18px 5px 0}
+.main-area{margin-left:245px;min-height:100vh;padding:0 32px}.main-area .shell{max-width:1120px}.topbar{min-height:76px}.top-actions{display:flex;align-items:center;gap:12px}.mobile-menu{display:none;border:1px solid var(--line);background:#ffffff08;color:white;border-radius:8px;padding:8px 11px}
+.page[hidden]{display:none!important}.page{padding-bottom:2px}.home-hero{padding-top:56px}.home-actions{display:flex;align-items:center;gap:17px;margin:-5px 0 27px}.home-actions .btn{padding:14px 20px}.home-actions span{font-size:10px;color:#8795b2;letter-spacing:.5px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 18px}.feature-card{padding:19px 18px;background:linear-gradient(145deg,#17243a99,#111a2eaa);border:1px solid var(--line);border-radius:15px 6px 15px 6px;box-shadow:0 12px 35px #0002}.feature-icon{color:var(--aqua);font-size:23px;margin-bottom:11px;text-shadow:0 0 15px #65f0d055}.feature-card b{font:600 13px 'Space Grotesk'}.feature-card p{color:var(--muted);font-size:10px;line-height:1.7;margin:7px 0 0}
+.home-lower{display:grid;grid-template-columns:1.35fr .8fr;gap:15px;margin-bottom:15px}.how-preview,.visual-guide{background:linear-gradient(140deg,#17233aab,#11192c);border:1px solid var(--line);border-radius:7px 18px 7px 18px;padding:20px}.preview-title{font-size:9px;letter-spacing:2px;color:var(--aqua);font-weight:700;display:flex;justify-content:space-between}.preview-title span{color:#7584a2}.preview-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.preview-steps i{display:block;font-style:normal;color:var(--aqua);font:700 18px 'Space Grotesk';margin-bottom:9px}.preview-steps b{font-size:10px;display:block}.preview-steps small{display:block;color:var(--muted);font-size:9px;line-height:1.6;margin-top:5px}.visual-guide{padding:17px 19px}.guide-art{height:76px;display:flex;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse,#263b59,#141d32 70%);border-radius:12px;margin-bottom:13px}.guide-file,.guide-lock{font-size:26px}.guide-arrow{color:var(--aqua);font-size:23px}.visual-guide>b{font:600 12px 'Space Grotesk'}.visual-guide p{font-size:9px;line-height:1.6;color:var(--muted);margin:6px 0}.text-link{padding:0;border:0;background:none;color:var(--aqua);font-size:10px;font-weight:700;cursor:pointer}
+.page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;padding:43px 0 27px}.page-heading h1{font:700 clamp(32px,4vw,46px) 'Space Grotesk';letter-spacing:-2px;margin:10px 0 8px}.page-heading h1 em{font-style:normal;background:linear-gradient(100deg,var(--aqua),var(--blue),var(--violet));background-clip:text;-webkit-background-clip:text;color:transparent}.page-heading p{font-size:12px;color:var(--muted);margin:0}
+.list-card{padding:24px}.list-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.list-head h2{font:700 19px 'Space Grotesk';margin:0}.list-head p{font-size:11px;color:var(--muted);margin:6px 0}.list-count{font-size:9px;letter-spacing:1px;color:var(--aqua);border:1px solid #65f0d033;padding:8px 10px;border-radius:8px}.download-list{margin-top:20px}.empty-state{text-align:center;padding:45px 15px;border:1px dashed #40506d;border-radius:13px}.empty-state span{font-size:28px;color:var(--aqua);display:block;margin-bottom:10px}.empty-state b{font:600 14px 'Space Grotesk';display:block}.empty-state small{font-size:10px;color:var(--muted);display:block;margin-top:6px}.download-row{display:flex;align-items:center;gap:13px;padding:14px 4px;border-top:1px solid var(--line)}.download-file-icon{width:40px;height:40px;display:grid;place-items:center;background:#1d2a43;border:1px solid var(--line);border-radius:12px 5px 12px 5px}.download-details{min-width:0;flex:1}.download-details b{display:block;font-size:11px;overflow-wrap:anywhere}.download-details small{display:block;color:var(--muted);font-size:9px;margin-top:5px}.download-again{border:1px solid #65f0d055;background:#65f0d010;color:var(--aqua);border-radius:7px 12px 7px 12px;padding:9px 12px;font-size:10px;font-weight:700;cursor:pointer}.privacy-note{color:var(--muted);font-size:10px;line-height:1.7;margin-top:14px}
+.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.help-card{padding:22px}.help-visual{height:105px;background:radial-gradient(ellipse,#273b5b,#131d32 70%);border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;gap:25px;margin-bottom:19px}.help-visual>span{font-size:22px;color:var(--aqua)}.mini-file,.mini-lock{font-size:25px;text-align:center}.mini-file small,.mini-lock small{display:block;font-size:8px;letter-spacing:1px;color:#9baac7;margin-top:6px}.help-card h2,.faq-card h2,.support-card h2{font:700 17px 'Space Grotesk';margin:0 0 13px}.help-card ol{padding-left:19px;color:var(--muted);font-size:10px;line-height:1.9;min-height:110px}.help-card li{padding-left:3px;margin:5px 0}.help-card li b{color:#e6f5ff}.help-card .btn{padding:12px 15px}.faq-card{padding:22px;margin-top:17px}.faq-card p{font-size:10px;color:var(--muted);line-height:1.7;margin:10px 0}.faq-card p b{color:#dfeaff}
+.support-card{max-width:760px;padding:28px}.support-symbol{width:52px;height:52px;display:grid;place-items:center;border-radius:17px 6px 17px 6px;background:#65f0d016;border:1px solid #65f0d044;color:var(--aqua);font-size:24px;margin-bottom:17px}.support-card>p{color:var(--muted);font-size:11px;line-height:1.7}.support-row{border-top:1px solid var(--line);padding:15px 0;display:grid;grid-template-columns:.8fr 1.2fr;gap:20px}.support-row b{font-size:11px}.support-row span{font-size:10px;line-height:1.7;color:var(--muted)}
+@media(max-width:1000px){.main-area{padding:0 22px}.home-lower{grid-template-columns:1fr}.feature-grid{gap:10px}.feature-card{padding:15px}}
+@media(max-width:760px){.sidebar{transform:translateX(-105%);transition:transform .25s;box-shadow:20px 0 55px #0008}.sidebar.open{transform:translateX(0)}.main-area{margin-left:0;padding:0 15px}.mobile-menu{display:block}.topbar{padding-bottom:16px}.home-hero{padding-top:35px}.feature-grid{grid-template-columns:1fr}.home-actions{align-items:flex-start;flex-direction:column;gap:10px}.preview-steps{grid-template-columns:1fr;gap:15px}.page-heading{padding:32px 0 22px;align-items:flex-start;flex-direction:column}.help-grid{grid-template-columns:1fr}.support-row{grid-template-columns:1fr;gap:6px}.download-row{align-items:flex-start}.download-again{padding:8px}.list-card{padding:17px}.status{font-size:8px}.main-area .footer{margin-top:20px}}
+
+</style>
+</head>
+<body>
+<div class="app-layout">
+<aside class="sidebar" id="sidebar">
+  <div class="side-brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><div><b>Vault<span>X</span></b><small>PRIVATE WORKSPACE</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav-link active" data-page="home"><span>⌂</span> Home</button>
+  <button class="nav-link" data-page="dashboard"><span>▦</span> Dashboard</button>
+  <button class="nav-link" data-page="downloads"><span>⇩</span> My downloads</button>
+  <div class="nav-label nav-label-space">GUIDANCE</div>
+  <button class="nav-link" data-page="help"><span>ⓘ</span> Help centre</button>
+  <button class="nav-link" data-page="support"><span>✉</span> Support</button>
+  <div class="sidebar-tip"><div class="tip-icon">✦</div><b>Your privacy matters</b><p>Files are protected locally in your browser. They are not uploaded to our servers.</p></div>
+  <div class="side-foot">VAULTX • SECURE FILE WORKSPACE</div>
+</aside>
+<div class="main-area">
+<header class="topbar">
+  <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><div><div class="brandname">Vault<span>X</span></div><small>SECURE FILE WORKSPACE</small></div></div>
+  <div class="top-actions"><button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button><div class="status"><i class="dot"></i> LOCAL ENCRYPTION ACTIVE</div></div>
+</header>
+<section class="page home-page" id="page-home">
+<section class="hero home-hero">
+  <div><div class="eyebrow">OWN YOUR DIGITAL SPACE</div><h1>Lock it down. <em>Stay in control.</em></h1><p>A private digital vault to protect and restore your files right inside your browser. Your data stays with you — never sent to a server.</p></div>
+  <div class="hero-badge"><div class="shield">✧</div><div><strong>AES-256-GCM</strong><small>Strong authenticated encryption</small></div></div>
+</section>
+<div class="home-actions"><button class="btn primary" data-go="dashboard">Open secure dashboard ↗</button><span>Private. Simple. Protected.</span></div>
+<div class="feature-grid">
+  <article class="feature-card"><div class="feature-icon">◈</div><b>Strong encryption</b><p>AES-256-GCM helps protect the contents of your files.</p></article>
+  <article class="feature-card"><div class="feature-icon">⌁</div><b>Private by design</b><p>Your file is processed on this device using Web Crypto.</p></article>
+  <article class="feature-card"><div class="feature-icon">⇩</div><b>Keep your files</b><p>Download the protected or restored file to your device.</p></article>
+</div>
+<div class="home-lower">
+  <div class="how-preview"><div class="preview-title">HOW IT WORKS <span>3 QUICK STEPS</span></div><div class="preview-steps"><div><i>01</i><b>Choose a file</b><small>Select any file from your device.</small></div><div><i>02</i><b>Add a password</b><small>Use a strong password you can remember.</small></div><div><i>03</i><b>Protect or restore</b><small>Download the result securely.</small></div></div></div>
+  <div class="visual-guide"><div class="guide-art"><div class="guide-file">📄</div><div class="guide-arrow">→</div><div class="guide-lock">🔒</div></div><b>File protection, made simple</b><p>Encrypt to lock your file. Decrypt to restore it with the correct password.</p><button class="text-link" data-go="help">View the quick guide ↗</button></div>
+</div>
+</section>
+<section class="page dashboard-page" id="page-dashboard" hidden>
+<div class="page-heading"><div><div class="eyebrow">YOUR PRIVATE WORKSPACE</div><h1>Secure <em>Dashboard</em></h1><p>Protect a file or restore a VaultX encrypted file.</p></div><span class="step">02 / DASHBOARD</span></div>
+<main class="grid">
+<section class="card workspace">
+  <div class="card-head"><div><h2>Your privacy vault</h2><div class="sub">Drop in a file. Choose your protection.</div></div><span class="step">01 / WORKSPACE</span></div>
+  <div class="drop" id="drop">
+    <div class="uploadicon">↥</div><strong>Drop your file here</strong><p>or browse files from your device · Any file type</p><button class="browse" type="button" id="browse">Choose file</button>
+    <input type="file" id="file" hidden>
+  </div>
+  <div class="fileinfo" id="fileinfo"><div class="fileicon">📄</div><div class="filemeta"><strong id="filename"></strong><small id="filesize"></small></div><button class="remove" id="remove" title="Remove file">×</button></div>
+  <div class="field"><label for="password">SECURITY PASSWORD</label><div class="password-wrap"><input id="password" type="password" placeholder="Enter a strong password" autocomplete="new-password"></div><div class="hint">Use at least 8 characters. Remember it — it cannot be recovered.</div></div>
+  <div class="actions"><button class="btn primary" id="encrypt">✦ &nbsp; Encrypt file</button><button class="btn secondary" id="decrypt">↗ &nbsp; Decrypt file</button></div>
+  <div class="message" id="message" role="status"></div>
+</section>
+<aside class="side">
+  <section class="card security"><div class="security-top"><h3>Inside the vault</h3><span class="mini-shield">◈</span></div><p>Your file is processed locally using the browser's Web Crypto API. The website does not send your file to a remote server.</p><div class="metric"><span>Encryption</span><strong>AES-256-GCM</strong></div><div class="metric"><span>Key derivation</span><strong>PBKDF2 · SHA-256</strong></div><div class="metric"><span>Processing</span><strong>On this device</strong></div></section>
+  <section class="card how"><h3>Three simple moves</h3><div class="howrow"><div class="num">01</div><div><strong>Select your file</strong><small>Choose a file from your phone or computer.</small></div></div><div class="howrow"><div class="num">02</div><div><strong>Set your password</strong><small>Your password creates a secure encryption key.</small></div></div><div class="howrow"><div class="num">03</div><div><strong>Encrypt or decrypt</strong><small>Download the processed file to your device.</small></div></div></section>
+</aside>
+</main>
+</section>
+<section class="page downloads-page" id="page-downloads" hidden>
+  <div class="page-heading"><div><div class="eyebrow">YOUR FILE ACTIVITY</div><h1>My <em>Downloads</em></h1><p>Files processed during this browser session can be downloaded again here.</p></div><span class="step">03 / FILES</span></div>
+  <div class="card list-card"><div class="list-head"><div><h2>Recent processed files</h2><p>Encrypted and decrypted files created in this session.</p></div><span class="list-count" id="downloadCount">0 FILES</span></div><div id="downloadList" class="download-list"><div class="empty-state"><span>⇩</span><b>No processed files yet</b><small>Your encrypted or decrypted downloads will appear here.</small></div></div></div>
+  <p class="privacy-note">Note: this list is session-based. Save downloaded files somewhere safe; refreshing or closing this tab clears this list.</p>
+</section>
+<section class="page help-page" id="page-help" hidden>
+  <div class="page-heading"><div><div class="eyebrow">LEARN THE BASICS</div><h1>Help <em>Centre</em></h1><p>Follow these simple steps to encrypt and decrypt your files.</p></div><span class="step">04 / GUIDE</span></div>
+  <div class="help-grid">
+    <article class="card help-card"><div class="help-visual"><div class="mini-file">📄<small>YOUR FILE</small></div><span>→</span><div class="mini-lock">🔒<small>LOCKED</small></div></div><h2>How to encrypt a file</h2><ol><li>Open the Dashboard and choose your file.</li><li>Enter a password with at least 8 characters.</li><li>Click <b>Encrypt file</b>.</li><li>Your protected <b>.vault</b> file downloads. Keep your password safe.</li></ol><button class="btn primary" data-go="dashboard">Go to Dashboard ↗</button></article>
+    <article class="card help-card"><div class="help-visual"><div class="mini-lock">🔒<small>LOCKED</small></div><span>→</span><div class="mini-file">📄<small>RESTORED</small></div></div><h2>How to decrypt a file</h2><ol><li>Choose your previously downloaded <b>.vault</b> file.</li><li>Enter the same password used during encryption.</li><li>Click <b>Decrypt file</b>.</li><li>Your restored file downloads to your device.</li></ol><button class="btn secondary" data-go="dashboard">Decrypt a file ↗</button></article>
+  </div>
+  <div class="card faq-card"><h2>Important to know</h2><p><b>Password:</b> VaultX cannot recover a forgotten password. Keep it safe.</p><p><b>Privacy:</b> File processing happens locally in your browser. This website does not upload your file to a server.</p><p><b>Downloads:</b> Use your browser's download folder or the My Downloads page to access files processed in the current session.</p></div>
+</section>
+<section class="page support-page" id="page-support" hidden>
+  <div class="page-heading"><div><div class="eyebrow">WE'RE HERE TO HELP</div><h1>Support <em>Centre</em></h1><p>Find quick answers when something does not work as expected.</p></div><span class="step">05 / SUPPORT</span></div>
+  <div class="card support-card"><div class="support-symbol">✉</div><h2>Need a hand?</h2><p>Try these checks first. They solve the most common file protection issues.</p><div class="support-row"><b>Encryption button does not work</b><span>Choose a file and enter a password of at least 8 characters. Use an updated browser.</span></div><div class="support-row"><b>Decryption failed</b><span>Make sure you selected a VaultX .vault file and entered the exact same password.</span></div><div class="support-row"><b>Where did my file go?</b><span>Check your browser's Downloads folder, or open My Downloads while this page is still open.</span></div><div class="support-row"><b>Still need help?</b><span>This demo does not have a connected support inbox. Add your official support email before publishing.</span></div></div>
+</section>
+<footer class="footer"><span>© 2026 <b>VaultX Secure File Workspace</b></span><span>Designed for privacy · Runs in your browser</span></footer>
+</div>
+</div>
+<script>
+const fileInput=document.getElementById('file'),drop=document.getElementById('drop'),info=document.getElementById('fileinfo'),msg=document.getElementById('message');
+let selected=null;
+const processedFiles=[];
+function showPage(name){
+ document.querySelectorAll('.page').forEach(p=>p.hidden=true);
+ const target=document.getElementById('page-'+name); if(target) target.hidden=false;
+ document.querySelectorAll('.nav-link').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+ document.getElementById('sidebar').classList.remove('open');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nav-link').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+document.getElementById('mobileMenu').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+function renderDownloads(){
+ const list=document.getElementById('downloadList'),count=document.getElementById('downloadCount');
+ count.textContent=processedFiles.length+' FILE'+(processedFiles.length===1?'':'S');
+ if(!processedFiles.length){list.innerHTML='<div class="empty-state"><span>⇩</span><b>No processed files yet</b><small>Your encrypted or decrypted downloads will appear here.</small></div>';return;}
+ list.innerHTML='';
+ [...processedFiles].reverse().forEach(item=>{
+  const row=document.createElement('div');row.className='download-row';
+  const icon=document.createElement('div');icon.className='download-file-icon';icon.textContent=item.mode==='encrypt'?'🔒':'📄';
+  const details=document.createElement('div');details.className='download-details';
+  const name=document.createElement('b');name.textContent=item.name;
+  const meta=document.createElement('small');meta.textContent=(item.mode==='encrypt'?'Encrypted file':'Decrypted file')+' · '+item.size;
+  details.append(name,meta);
+  const btn=document.createElement('button');btn.className='download-again';btn.textContent='⇩ Download';btn.onclick=()=>download(item.blob,item.name);
+  row.append(icon,details,btn);list.append(row);
+ });
+}
+document.getElementById('browse').onclick=()=>fileInput.click();
+drop.addEventListener('click',e=>{if(e.target.id!=='browse')fileInput.click()});
+fileInput.addEventListener('change',()=>setFile(fileInput.files[0]));
+function setFile(f){if(!f)return;selected=f;document.getElementById('filename').textContent=f.name;document.getElementById('filesize').textContent=formatSize(f.size);info.style.display='flex';msg.className='message';msg.textContent='';}
+document.getElementById('remove').onclick=()=>{selected=null;fileInput.value='';info.style.display='none';msg.className='message';};
+['dragenter','dragover'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
+function formatSize(n){if(n<1024)return n+' bytes';if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(2)+' MB';}
+function show(text,ok){msg.textContent=text;msg.className='message '+(ok?'ok':'err');}
+async function deriveKey(password,salt){const enc=new TextEncoder();const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+async function processFile(mode){
+ if(!selected){show('Please choose a file first.',false);return;}
+ const password=document.getElementById('password').value;
+ if(password.length<8){show('Please enter a password with at least 8 characters.',false);return;}
+ if(!window.crypto?.subtle){show('Secure encryption is not supported in this browser. Open the HTTPS website in an updated browser.',false);return;}
+ const buttons=[document.getElementById('encrypt'),document.getElementById('decrypt')];buttons.forEach(b=>b.disabled=true);
+ try{
+  const data=await selected.arrayBuffer();let result,name;
+  if(mode==='encrypt'){
+   const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await deriveKey(password,salt);
+   const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,data);
+   const out=new Uint8Array(4+salt.length+iv.length+encrypted.byteLength);out.set([86,88,49,0],0);out.set(salt,4);out.set(iv,20);out.set(new Uint8Array(encrypted),32);
+   result=new Blob([out],{type:'application/octet-stream'});name=selected.name+'.vault';
+   show('Encryption complete. Your protected file is downloading.',true);
+  }else{
+   const bytes=new Uint8Array(data);
+   if(bytes.length<33||bytes[0]!==86||bytes[1]!==88||bytes[2]!==49){throw new Error('This does not look like a VaultX encrypted file.');}
+   const salt=bytes.slice(4,20),iv=bytes.slice(20,32),cipher=bytes.slice(32),key=await deriveKey(password,salt);
+   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,cipher);
+   result=new Blob([plain],{type:'application/octet-stream'});name=selected.name.replace(/\.vault$/i,'')||'decrypted-file';
+   show('Decryption complete. Your original file is downloading.',true);
+  }
+  processedFiles.push({blob:result,name,mode,size:formatSize(result.size)});
+  renderDownloads();
+  download(result,name);
+ }catch(e){show(mode==='decrypt'?'Decryption failed. Check your password and encrypted file.':'Could not encrypt this file: '+e.message,false);}
+ finally{buttons.forEach(b=>b.disabled=false);}
+}
+document.getElementById('encrypt').onclick=()=>processFile('encrypt');
+document.getElementById('decrypt').onclick=()=>processFile('decrypt');
+</script>
+</body></html>
